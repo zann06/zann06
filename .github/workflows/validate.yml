@@ -1,0 +1,68 @@
+name: Validate artwork
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "README.md"
+      - "preview.html"
+      - "data.json"
+      - "requirements.txt"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Privacy gate
+        env:
+          PRIVACY_DENYLIST: ${{ secrets.PRIVACY_DENYLIST }}
+        run: python scripts/check_privacy.py
+
+      - name: Rebuild from cache and check output is stable
+        env:
+          PRIVACY_DENYLIST: ${{ secrets.PRIVACY_DENYLIST }}
+        run: |
+          set -euo pipefail
+          python scripts/build.py
+          python scripts/check_privacy.py
+          # The committed SVGs must match the generator, so the daily action
+          # only ever commits real data changes.
+          if ! git diff --quiet -- assets/; then
+            echo "::error::Generated SVGs are out of date. Run 'python scripts/build.py' and commit the result."
+            git diff --stat -- assets/
+            exit 1
+          fi
+
+      - name: Validate SVG well-formedness
+        run: |
+          python - <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          files = sorted(Path("assets").glob("*.svg"))
+          if not files:
+              sys.exit("No SVGs found")
+          for path in files:
+              try:
+                  ET.parse(path)
+              except ET.ParseError as exc:
+                  sys.exit(f"{path}: invalid XML ({exc})")
+          print(f"{len(files)} SVG files are well-formed")
+          PY

@@ -1,0 +1,8 @@
+# Generated artwork: collapse SVG diffs in reviews.
+assets/*.svg linguist-generated=true -diff
+data.json linguist-generated=true
+
+# Keep the embedded base64 fonts out of language stats.
+assets/fonts/*.woff2 binary
+assets/*.png binary
+assets/*.jpg binary

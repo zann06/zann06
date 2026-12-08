@@ -1,0 +1,30 @@
+# Local caches, previews, and Python noise
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Rendered preview screenshots (regenerate with scripts/screenshot.py)
+assets/preview/
+
+# The raw source photo is intentionally not published. Keep a local copy here
+# to regenerate assets/portrait-q64.png with scripts/portrait.py.
+assets/portrait-source.jpg
+
+# The private denylist (legal name, city, coordinates, personal handles) must
+# never be committed. Locally it is a file; in CI it is the PRIVACY_DENYLIST
+# secret. See scripts/privacy.py.
+privacy-denylist.txt
+privacy-denylist.*.txt
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment
+.env
+.env.*
+!.env.example
