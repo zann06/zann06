@@ -1,7 +1,8 @@
 # Pinned on purpose: this repo is public and its workflow runs unattended.
-# Bump deliberately, review the diff, then merge.
-requests==2.32.3
-beautifulsoup4==4.12.3
-Pillow==11.0.0
-fonttools==4.55.3
-brotli==1.1.0
+# Bump deliberately, review the diff, then merge. Every pin below is the
+# current release with no known advisories (checked against the OSV database).
+requests==2.34.2
+beautifulsoup4==4.15.0
+Pillow==13.0.0
+fonttools==4.69.1
+brotli==1.2.1

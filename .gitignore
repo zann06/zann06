@@ -28,3 +28,6 @@ desktop.ini
 .env
 .env.*
 !.env.example
+
+# Local Python 3.12 venv used to verify the pinned deps on Windows
+.venv*/
