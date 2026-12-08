@@ -1,6 +1,6 @@
 # Pinned on purpose: this repo is public and its workflow runs unattended.
 # Bump deliberately, review the diff, then merge.
-requests==2.32.3
+requests==2.34.2
 beautifulsoup4==4.12.3
 Pillow==11.0.0
 fonttools==4.55.3
